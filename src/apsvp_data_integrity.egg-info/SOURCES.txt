@@ -1,0 +1,5 @@
+pyproject.toml
+src/apsvp_data_integrity.egg-info/PKG-INFO
+src/apsvp_data_integrity.egg-info/SOURCES.txt
+src/apsvp_data_integrity.egg-info/dependency_links.txt
+src/apsvp_data_integrity.egg-info/top_level.txt
