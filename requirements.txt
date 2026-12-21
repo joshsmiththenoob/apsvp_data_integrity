@@ -10,3 +10,4 @@ six==1.17.0
 SQLAlchemy==2.1.10
 typing_extensions==4.15.0
 tzdata==2026.6
+openpyxl==3.1.5
