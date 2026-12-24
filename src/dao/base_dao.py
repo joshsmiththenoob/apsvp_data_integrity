@@ -2,9 +2,11 @@
 from dotenv import load_dotenv
 from dataclasses import dataclass
 from typing import Any
+from collections.abc import Sequence
 
 from sqlalchemy import create_engine, text
 from sqlalchemy.engine import Engine, URL, RowMapping
+from sqlalchemy.exc import SQLAlchemyError
 from urllib.parse import quote_plus as urlquote
 from sys import exc_info
 import os
@@ -63,16 +65,15 @@ class BaseDAO:
         # -- For PostgreSQL
         self._engine = engine
 
-    def query(self, sql: str, params: dict[str, Any] | None = None) -> RowMapping | str:
+    def query(self, sql: str, params: dict[str, Any] | None = None) -> Sequence[RowMapping]:
         try:
             with self._engine.connect() as conn:
                 response = conn.execute(text(sql), params)
-                return response.mappings().all()
-        except Exception as e:
-            exc_type, _, exc_tb = exc_info()
-            title = "Error on line %d: " % exc_tb.tb_lineno
-            msg = title + "(%s) %s" % (exc_type.__name__, e)
-            return msg
+                return response.mappings().all() # return sequence of RowMapping(python dictionary access to the content of the row.)
+        except SQLAlchemyError:
+            print("Database query failed.")
+            # logger.exception("Database query failed.")
+            raise 
 
 
 # def func1(engine: Engine, name: str):
